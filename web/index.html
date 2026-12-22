@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>net-echo-server — RFC 862 Protocol Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 3 — Networking &amp; Protocols</div>
+      <h1>net-echo-server</h1>
+      <p class="subtitle">Dual-stack TCP &amp; UDP RFC 862 protocol engine compiled from Go 1.27 to WebAssembly over virtual in-memory <code>net.Pipe()</code> sockets.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Go 1.27 WASM...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Wire Frame Configuration</span>
+        <span>RFC 862</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="tcp-utf8">TCP Stream</button>
+        <button type="button" data-preset="tcp-hex">Binary Hex</button>
+        <button type="button" data-preset="tcp-cap">10B Session Cap</button>
+        <button type="button" data-preset="udp">UDP Datagram</button>
+        <button type="button" data-preset="burst">MaxConns Flood</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="protocol">Transport Protocol</label>
+          <select id="protocol">
+            <option value="TCP">TCP (net.Pipe Stream)</option>
+            <option value="UDP">UDP (Datagram Frame)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="encoding">Payload Encoding</label>
+          <select id="encoding">
+            <option value="utf8">UTF-8 Text</option>
+            <option value="hex">Raw Hex Bytes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="maxBytes">MaxSessionBytes (0 = unlimited)</label>
+          <input id="maxBytes" type="number" min="0" value="0" />
+        </div>
+        <div class="field-group">
+          <label for="burstMode">Admission Stress</label>
+          <select id="burstMode">
+            <option value="false">Normal Admission</option>
+            <option value="true">Saturate MaxConns=2</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="payload">Wire Payload</label>
+        <textarea id="payload">hello from @jmjlabs net-echo-server</textarea>
+      </div>
+
+      <button id="sendBtn" type="button" class="btn-primary">Transmit Frame via Go WASM</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Wire Trace &amp; Atomic Telemetry</span>
+        <span id="lastStatus">Idle</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for Go WebAssembly runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Total TCP Conns</div>
+          <div id="mTotalTCP" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Rejected TCP</div>
+          <div id="mRejected" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">TCP Bytes Echoed</div>
+          <div id="mTCPBytes" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">UDP Datagrams</div>
+          <div id="mUDPPkts" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/net-echo-server">github.com/jmjlabs/net-echo-server</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./wasm_exec.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
