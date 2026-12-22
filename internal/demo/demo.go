@@ -137,10 +137,19 @@ func (e *Engine) Execute(req Request) Response {
 
 	go func() {
 		_, _ = clientConn.Write(payloadBytes)
-		_ = clientConn.Close()
 	}()
 
-	echoed, _ := io.ReadAll(clientConn)
+	expectedLen := len(payloadBytes)
+	if req.MaxSessionBytes > 0 && int64(expectedLen) > req.MaxSessionBytes {
+		expectedLen = int(req.MaxSessionBytes)
+	}
+	var echoed []byte
+	if expectedLen > 0 {
+		buf := make([]byte, expectedLen)
+		n, _ := io.ReadFull(clientConn, buf)
+		echoed = buf[:n]
+	}
+	_ = clientConn.Close()
 	accepted := <-acceptedCh
 
 	snap := e.srv.Metrics()
